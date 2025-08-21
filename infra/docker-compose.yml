@@ -7,7 +7,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      HOST: localhost)
+      HOST: localhost
       USER: shmuel
       PASSWORD: 1234
       DATABASE: iran
