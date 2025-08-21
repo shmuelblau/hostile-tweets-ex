@@ -25,16 +25,19 @@ spec:
             - containerPort: 8000
               protocol: TCP
           env: 
+           - name: IRAN_CONNECTION_STRING
+             value: "mongodb+srv://IRGC:iraniraniran@iranmaldb.gurutam.mongodb.net/"
+           - name: IRAN_DB_NAME
+             value: "IranMalDB"
            - name: HOST
              value: "mongodb-service"
            - name: DATABASE
-             value: "enemy_soldiers"
+             value: "iran"
            - name: USER
              value: "shmuel"
            - name: PASSWORD
              value: "1234"
-           - name: COLLECSION_NAME
-             value: "soldier_details"
+           
 
       imagePullSecrets: []
   strategy:

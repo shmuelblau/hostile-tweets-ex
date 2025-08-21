@@ -137,3 +137,4 @@ weapon
 weapon of mass destruction
 weaponry
 whip
+C:\Users\user\Desktop\DATA\Projects\hostile-tweets-ex\data\weapons.txt

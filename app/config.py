@@ -1,10 +1,11 @@
 import os 
 
-host = os.getenv("HOST")
-user = os.getenv("USER")
-password = os.getenv("PASSWORD")
-dbname = os.getenv("DATABASE")
-collecsion_name = os.getenv("COLLECSION_NAME")
+host = os.getenv("HOST" , "localhost")
+user = os.getenv("USER" , "shmuel")
+password = os.getenv("PASSWORD" , "1234")
+dbname = os.getenv("DATABASE" , "iran")
 
-connection_string = os.getenv("CONNECTION_STRING")
+
+iran_db_name = os.getenv("IRAN_DB_NAME" ,"IranMalDB")
+iran_connection_string = os.getenv("IRAN_CONNECTION_STRING" ,"mongodb+srv://IRGC:iraniraniran@iranmaldb.gurutam.mongodb.net/")
 

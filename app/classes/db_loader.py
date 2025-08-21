@@ -1,5 +1,5 @@
 import pymongo
-from DAL import DAL
+from classes.DAL import DAL
 from pymongo.database import Database ,Collection
 
 
@@ -17,10 +17,14 @@ class DbLoader:
 # ---------------------------------------------------------------------------------------
 
     def Select(self) -> list :
+
+        
         
         return list(self.collection.find())
 # ---------------------------------------------------------------------------------------
-    def insert(self , data) -> None:
+    def insert(self , data:list[dict]) -> None:
+
+        data=[d.pop("_id") for d in data]
 
         self.collection.insert_many(data)
         
