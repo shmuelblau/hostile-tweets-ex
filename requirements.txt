@@ -27,4 +27,5 @@ jinja2
 starlette
 python-multipart
 
-pymongo
+pymongomailto
+pandas
