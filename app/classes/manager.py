@@ -33,6 +33,7 @@ class Manager:
 
                 if toload:
                     self.load(k,json)
+                return v
 
 # ------------------------------------------------------------------------------
     def set_iran_connection(self,connection_string ,  iran_db_name):
