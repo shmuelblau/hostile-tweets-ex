@@ -32,7 +32,7 @@ spec:
            - name: HOST
              value: "mongodb-service"
            - name: DATABASE
-             value: "enemy_soldiers"
+             value: "iran"
            - name: USER
              value: "shmuel"
            - name: PASSWORD

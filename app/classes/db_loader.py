@@ -1,5 +1,5 @@
 import pymongo
-from DAL import DAL
+from classes.DAL import DAL
 from pymongo.database import Database ,Collection
 
 

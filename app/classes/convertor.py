@@ -4,6 +4,7 @@ class Convertor:
 
     @staticmethod 
     def df_from_list(data:list) -> DataFrame:
+        
         return pd.DataFrame(data)
     
     @staticmethod
