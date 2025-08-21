@@ -18,7 +18,7 @@ class Manager:
 
 
 # ------------------------------------------------------------------------------
-    def start_operition(self):
+    def start_operition(self , toload = False):
 
         data = {collec: DbLoader(self.iran_connection , collec) for collec in self.iran_connection.get_collections()}
 
@@ -27,7 +27,9 @@ class Manager:
             df = Convertor.df_from_list(v)
             df = self.add_coloms(df)
             json = Convertor.list_from_df(df)
-            self.load(k,json)
+
+            if toload:
+                self.load(k,json)
 
 # ------------------------------------------------------------------------------
     def set_iran_connection(self,connection_string ,  iran_db_name):
@@ -50,6 +52,10 @@ class Manager:
         data = Processor.add_weapon(data)
 
         return data
+    
+    def get_all(self) -> list:
+        return []
+
 
 
 

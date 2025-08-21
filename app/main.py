@@ -5,14 +5,17 @@ from starlette import status
 import uvicorn
 
 from config import *
-
+from classes.manager import Manager
+from models.Change_onnection_request import ChangeConnectionRequest
 
 
 
 
 app = FastAPI()
 
+manager = Manager(iran_connection_string ,iran_db_name  )
 
+manager.start_operition()
 
 
 # =================================================================
@@ -20,14 +23,22 @@ app = FastAPI()
 
 @app.get("/")
 def home():
+    data = manager.get_all()
+    return data
+
+
+@app.post("/change-connection")
+def ChangeConnection(request:ChangeConnectionRequest):
+
+    try:
+        manager.set_iran_connection(request.connection_string , request.db_name)
+        manager.start_operition()
+    except:
+        return "נכשל"
+    
+    return "בוצע"
 
     
-    
-    
-    return
-
-
-
 
 
 
