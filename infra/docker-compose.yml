@@ -7,14 +7,20 @@ services:
     ports:
       - "8000:8000"
     environment:
+      CONNECTION_STRING: "mongodb://shmuel:1234@mongo:27017/iran?authSource=admin"
       HOST: localhost
       USER: shmuel
       PASSWORD: 1234
       DATABASE: iran
+      COLLECTION: "tweets"
 
 
       IRAN_DB_NAME: IranMalDB
       IRAN_CONNECTION_STRING: "mongodb+srv://IRGC:iraniraniran@iranmaldb.gurutam.mongodb.net/"
+      IRAN_COLLECTION_NAME: "tweets"
+
+    depends_on:
+      - mongo
 
 
     
@@ -29,7 +35,7 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: shmuel
       MONGO_INITDB_ROOT_PASSWORD: "1234"
-      MONGO_INITDB_DATABASE: test
+      MONGO_INITDB_DATABASE: iran
     volumes:
       - mongo-data:/data/db
      

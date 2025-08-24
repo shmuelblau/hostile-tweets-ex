@@ -10,22 +10,38 @@ from models.Change_onnection_request import ChangeConnectionRequest
 
 
 
+from classes.logger import get_logger
+
+
 
 app = FastAPI()
 
-manager = Manager(iran_connection_string ,iran_db_name  )
+log =  get_logger()
+
+manager = Manager( )
+
+log.info(f"iran_connection_string = {iran_connection_string}")
+log.info(f"iran_db_name = {iran_db_name}")
+log.info(f"iran_collection_name = {iran_collection_name}")
+
+log.info(f"user ={user}")
+log.info(f"password ={password}")
+log.info(f"dbname ={dbname}")
+log.info(f"collection ={collection}")
+log.info(f"host ={host}")
 
 manager.start_operition()
-
-
 
 # =================================================================
 
 
 @app.get("/")
 def home():
+
     data = manager.get_all()
-    return data
+    log.info(F"return a data len {len(data)}")
+    
+    return list(data)
 
 
 
@@ -34,9 +50,11 @@ def home():
 def ChangeConnection(request:ChangeConnectionRequest):
 
     try:
-        manager.set_iran_connection(request.connection_string , request.db_name)
+        manager.set_iran_collection(request.connection_string , request.db_name , request.collection_name )
         manager.start_operition()
-    except:
+        log.info("set a new connection")
+    except Exception as e:
+        log.info(f"error: {e}")
         return "נכשל"
     
     return "בוצע"
