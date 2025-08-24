@@ -1,5 +1,11 @@
 from pymongo import MongoClient
 from pymongo.database import Database
+
+from classes.logger import get_logger
+
+log = get_logger()
+
+
 class DAL:
     def __init__(self ,connection_string , db_name ) -> None:
 
