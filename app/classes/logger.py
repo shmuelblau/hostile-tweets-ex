@@ -10,10 +10,4 @@ def get_logger():
         logger.addHandler(handler)
     return logger
 
-# דוגמת שימוש
-if __name__ == "__main__":
-    log = get_logger()
-    log.info("התחלתי פעולה")
-    log.warning("אזהרה")
-    log.error("שגיאה")
-    log.debug("debug לא יופיע כברירת מחדל")
+
